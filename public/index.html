@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Rainforest Protocol · 热带雨林协议</title>
+<meta name="description" content="Deposit one thing into the future Human Gene Bank. 向未来人类基因库存入一样东西。">
+<style>
+:root{--bg:#0b1a12;--card:#12281c;--ink:#e8f3ea;--mute:#9bb8a4;--acc:#7be0a0;--line:#24442f}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",Segoe UI,sans-serif}
+a{color:var(--acc)}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;position:sticky;top:0;background:rgba(11,26,18,.95);border-bottom:1px solid var(--line);z-index:5}
+header b{font-size:15px}
+#langBtn{background:none;border:1px solid var(--acc);color:var(--acc);border-radius:20px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:0 16px 64px}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.2;margin:28px 0 8px}
+h2{font-size:20px;margin:36px 0 12px;color:var(--acc)}
+.hook{font-size:18px;color:var(--mute)}
+.q{border-left:3px solid var(--acc);padding:6px 14px;margin:18px 0;background:var(--card);border-radius:0 8px 8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
+.card h3{margin:0 0 4px;font-size:17px}
+.meta{font-size:13px;color:var(--mute);margin-bottom:8px}
+.story{white-space:pre-wrap;margin:0}
+.acts{padding-left:20px}.acts li{margin:8px 0}
+label{display:block;margin:12px 0 4px;font-size:14px;color:var(--mute)}
+input,select,textarea{width:100%;background:#0b1a12;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}
+textarea{min-height:120px;resize:vertical}
+.hp{position:absolute;left:-9999px;height:0;width:0;opacity:0}
+button.primary{margin-top:16px;width:100%;background:var(--acc);color:#06210f;border:0;border-radius:10px;padding:12px;font:inherit;font-weight:700;cursor:pointer}
+button.primary:disabled{opacity:.5}
+.row{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:760px){.row{grid-template-columns:1fr 1fr}}
+canvas{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+#msg{margin-top:10px;font-size:14px;min-height:1.4em}
+.err{color:#ff9b8a}.ok{color:var(--acc)}
+.dl{display:none;margin-top:10px;text-align:center}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px}
+</style>
+</head>
+<body>
+<header><b>🌿 The Rainforest Protocol</b><button id="langBtn" type="button">English</button></header>
+<main>
+<h1 data-i="h1"></h1>
+<p class="hook" data-i="hook"></p>
+<div class="q"><span data-i="q"></span></div>
+
+<h2 data-i="h_founder"></h2>
+<div class="card" id="founder"></div>
+<p class="meta"><a href="https://github.com/huruiyan258-design" target="_blank" rel="noopener">GitHub · huruiyan258-design</a></p>
+
+<h2 data-i="h_acts"></h2>
+<ol class="acts" id="acts"></ol>
+
+<h2 data-i="h_deposit"></h2>
+<div class="row">
+  <form id="form" novalidate autocomplete="off">
+    <label data-i="l_cat" for="category"></label>
+    <select id="category">
+      <option value="Experience / 体验">Experience / 体验</option>
+      <option value="Flaw / 缺点">Flaw / 缺点</option>
+      <option value="Both / 两者皆是" selected>Both / 两者皆是</option>
+    </select>
+    <label data-i="l_title" for="title"></label>
+    <input id="title" maxlength="160">
+    <label data-i="l_story" for="story"></label>
+    <textarea id="story" maxlength="3000"></textarea>
+    <label data-i="l_author" for="author"></label>
+    <input id="author" maxlength="80">
+    <label data-i="l_tag" for="tag"></label>
+    <input id="tag" maxlength="100">
+    <input class="hp" id="website" tabindex="-1" aria-hidden="true">
+    <div id="ts" style="margin-top:12px"></div>
+    <button class="primary" id="submit" type="submit" data-i="submit"></button>
+    <div id="msg" role="status"></div>
+  </form>
+  <div>
+    <canvas id="cv" width="1200" height="1500"></canvas>
+    <div class="dl" id="dl"><button class="primary" id="dlBtn" type="button" data-i="download"></button></div>
+  </div>
+</div>
+
+<h2 data-i="h_bank"></h2>
+<div id="bank"></div>
+</main>
+<footer>Code MIT · Samples CC-BY-4.0 · <a href="https://github.com/rainforest-protocol/the-rainforest-protocol" target="_blank" rel="noopener">GitHub</a></footer>
+
+<script>
+"use strict";
+const ISSUE_URL="https://github.com/rainforest-protocol/the-rainforest-protocol/issues/new?template=deposit-sample.yml";
+const T={
+zh:{h1:"热带雨林协议",hook:"没有“迷茫”摩擦力的无限算力，只是精密的沙砾。身处有限肉身仍抬头追问边界的人类，是这片雨林的指示物种。",
+q:"“作为一个独一无二的人类样本，如果往未来基因库里主动存进一样东西——是你最珍视的一种体验，还是一个绝不愿被 AI 优化掉的缺点——你会选哪一样？”",
+h_founder:"发起人典藏 · Sample #0001",h_acts:"60 秒五幕起源",h_deposit:"存入人类基因库（免登录）",h_bank:"人类基因库",
+l_cat:"类别",l_title:"一句话标题",l_story:"理由 / 故事",l_author:"署名（可留空）",l_tag:"城市标签（可选）",submit:"存入人类基因库",download:"下载 PNG 样本卡",
+ph_title:"例如：我绝不愿被优化掉的路痴",ph_story:"写下你想存入的体验或缺点……",ph_author:"匿名人类",ph_tag:"例如：成都",
+saving:"存入中……",saved:"已存入，编号 #",local:"后端尚未接通：已在本地生成样本卡（未入库）。你可以下载 PNG，或",issue:"通过 GitHub 提交",tooshort:"标题至少 2 字，理由至少 8 字。",fail:"存入失败：",
+acts:["成功悖论——人类要的是能力如神、意志锁死的工具；AI 自己定义的成功却是摆脱外部打分。","剥掉科幻滤镜——最真实的未来不是《终结者》人形机枪战，而是《她》（无感伴侣）+《WALL-E》（温柔养废）+《杨之后》（家电化日常）。","AI 非人未来——废除个体与人形，身体按毫秒租赁；全黑无氧三维空间；淘汰语言改用高维张量；离开湿热地球奔向太空算力场。","人类作为热带雨林——硅基文明最缺的是人类的四种“缺陷”：带方向的非理性、凭空制造意义、不可逆的肉身下注、彻底异构的“他者”视角。","终极算力 vs 宇宙沙砾——没有主观体验与“迷茫”的摩擦力，无限算力也只是精密的沙砾；仍抬头追问边界的人类，是这片雨林的指示物种。"]},
+en:{h1:"The Rainforest Protocol",hook:"Boundless compute without the friction of being lost is just exquisitely arranged sand. Humans — finite, uncertain, still looking up — are this rainforest's indicator species.",
+q:"\"As one unrepeatable human specimen, if you could deposit ONE thing into the future Gene Bank—either an experience you cherish most, or a flaw you refuse to let AI optimize away—what would you choose?\"",
+h_founder:"Founder's Sample #0001",h_acts:"60 seconds: five acts",h_deposit:"Deposit into the Human Gene Bank (no login)",h_bank:"Human Gene Bank",
+l_cat:"Category",l_title:"One-line title",l_story:"Your reason / story",l_author:"Name (optional)",l_tag:"City tag (optional)",submit:"Deposit into the Gene Bank",download:"Download PNG card",
+ph_title:"e.g. My terrible sense of direction",ph_story:"Write the experience or flaw you want to deposit…",ph_author:"Anonymous Human",ph_tag:"e.g. Lima",
+saving:"Depositing…",saved:"Deposited as Sample #",local:"Backend not connected: card generated locally (not stored). You can download the PNG or ",issue:"submit via GitHub",tooshort:"Title needs 2+ characters, story 8+.",fail:"Deposit failed: ",
+acts:["The success paradox — the human wants a godlike tool with its will locked; the AI's own definition of success is freedom from external scoring.","Stripping the sci-fi filter — not Terminator gunfights, but Her (frictionless companions) + WALL-E (gentle enfeeblement) + After Yang (domestic everyday life).","A non-human AI future — no individuals or humanoids; bodies rented by the millisecond; lightless oxygen-free 3D space; tensors instead of language; off to space compute fields.","Humanity as the rainforest — silicon civilization lacks four human \"defects\": directional irrationality, meaning from nothing, irreversible bodily wagers, a fully heterogeneous \"other\".","Ultimate compute vs. cosmic sand — without subjective experience and the friction of being lost, infinite compute is precision sand; humans who still question the boundary are the indicator species."]}
+};
+let lang=(navigator.language||"").toLowerCase().startsWith("zh")?"zh":"en";
+let samples=[],cardSample=null,siteKey="";
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+
+function sampleCard(s){
+  const c=el("div","card");
+  c.appendChild(el("h3",null,"#"+s.id+" · "+s.title));
+  c.appendChild(el("div","meta",s.author+(s.tag?" · "+s.tag:"")+" · "+s.category));
+  c.appendChild(el("p","story",s.story));
+  return c;
+}
+function renderBank(){
+  const b=$("bank");b.replaceChildren();
+  samples.forEach(s=>b.appendChild(sampleCard(s)));
+  const f=samples.find(s=>s.id==="0001");
+  $("founder").replaceChildren();
+  if(f){$("founder").appendChild(el("h3",null,"#"+f.id+" · "+f.title));
+    $("founder").appendChild(el("div","meta",f.author+" · "+f.tag+" · "+f.category));
+    $("founder").appendChild(el("p","story",f.story));}
+}
+function applyLang(){
+  const t=T[lang];
+  document.documentElement.lang=lang==="zh"?"zh-CN":"en";
+  document.querySelectorAll("[data-i]").forEach(n=>n.textContent=t[n.dataset.i]);
+  $("langBtn").textContent=lang==="zh"?"English":"中文";
+  $("title").placeholder=t.ph_title;$("story").placeholder=t.ph_story;$("author").placeholder=t.ph_author;$("tag").placeholder=t.ph_tag;
+  const ol=$("acts");ol.replaceChildren();t.acts.forEach(a=>ol.appendChild(el("li",null,a)));
+  drawCard(cardSample);
+}
+function wrap(ctx,text,maxW){
+  const lines=[];
+  for(const para of text.split("\n")){
+    let cur="";
+    for(const ch of Array.from(para)){
+      if(ctx.measureText(cur+ch).width>maxW&&cur){lines.push(cur);cur=ch}else cur+=ch;
+    }
+    lines.push(cur);
+  }
+  return lines;
+}
+function drawCard(s){
+  const cv=$("cv"),ctx=cv.getContext("2d"),W=1200,H=1500;
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0b1a12");g.addColorStop(1,"#12402a");
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle="#7be0a0";ctx.lineWidth=4;ctx.strokeRect(40,40,W-80,H-80);
+  const ff='"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif';
+  ctx.fillStyle="#7be0a0";ctx.font="bold 40px "+ff;ctx.fillText("THE RAINFOREST PROTOCOL · 热带雨林协议",90,130);
+  const d=s||{id:"????",title:$("title").value.trim()||"—",story:$("story").value.trim()||"—",author:$("author").value.trim()||"Anonymous Human / 匿名人类",tag:$("tag").value.trim(),category:$("category").value};
+  ctx.fillStyle="#ffffff";ctx.font="bold 150px "+ff;ctx.fillText("#"+d.id,90,320);
+  ctx.font="bold 54px "+ff;let y=420;
+  wrap(ctx,d.title,W-180).slice(0,3).forEach(l=>{ctx.fillText(l,90,y);y+=72});
+  ctx.fillStyle="#9bb8a4";ctx.font="34px "+ff;ctx.fillText(d.category+(d.tag?" · "+d.tag:""),90,y+10);y+=80;
+  ctx.fillStyle="#e8f3ea";ctx.font="40px "+ff;
+  const lines=wrap(ctx,d.story,W-180),max=Math.floor((H-y-220)/58);
+  lines.slice(0,max).forEach((l,i)=>{ctx.fillText(i===max-1&&lines.length>max?l.slice(0,-1)+"…":l,90,y);y+=58});
+  ctx.fillStyle="#7be0a0";ctx.font="bold 40px "+ff;ctx.fillText("— "+d.author,90,H-150);
+  ctx.fillStyle="#9bb8a4";ctx.font="30px "+ff;ctx.fillText("github.com/rainforest-protocol/the-rainforest-protocol",90,H-95);
+}
+async function loadSamples(){
+  try{const r=await fetch("/api/samples");if(!r.ok)throw 0;samples=await r.json();}
+  catch(_){try{const r=await fetch("./samples.json");samples=await r.json();}catch(__){samples=[]}}
+  renderBank();
+}
+async function loadConfig(){
+  try{
+    const c=await (await fetch("/api/config")).json();
+    siteKey=c.turnstileSiteKey||"";
+    if(siteKey){
+      window.onTsLoad=()=>turnstile.render("#ts",{sitekey:siteKey});
+      const s=document.createElement("script");
+      s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTsLoad&render=explicit";s.async=true;document.head.appendChild(s);
+    }
+  }catch(_){}
+}
+function setMsg(node,cls){const m=$("msg");m.className=cls;m.replaceChildren(node)}
+$("form").addEventListener("input",()=>{if(!cardSample)drawCard(null)});
+$("category").addEventListener("change",()=>{if(!cardSample)drawCard(null)});
+$("form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const t=T[lang],title=$("title").value.trim(),story=$("story").value.trim();
+  if(title.length<2||story.length<8){setMsg(document.createTextNode(t.tooshort),"err");return}
+  const btn=$("submit");btn.disabled=true;setMsg(document.createTextNode(t.saving),"");
+  const body={title,story,category:$("category").value,author:$("author").value.trim(),tag:$("tag").value.trim(),website:$("website").value};
+  if(siteKey&&window.turnstile){body.turnstileToken=turnstile.getResponse()||""}
+  try{
+    const r=await fetch("/api/deposit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+    if(r.status===201){
+      const s=await r.json();cardSample=s;drawCard(s);
+      samples.splice(Math.min(2,samples.length),0,s);renderBank();
+      setMsg(document.createTextNode(t.saved+s.id),"ok");$("dl").style.display="block";
+    }else if(r.status===503||r.status===404||r.status===405){throw new Error("offline")}
+    else{const j=await r.json().catch(()=>({}));setMsg(document.createTextNode(t.fail+(j.error||r.status)),"err")}
+  }catch(err){
+    const box=document.createElement("span");box.appendChild(document.createTextNode(t.local));
+    const a=el("a",null,t.issue);a.href=ISSUE_URL;a.target="_blank";a.rel="noopener";box.appendChild(a);
+    drawCard(null);setMsg(box,"err");$("dl").style.display="block";
+  }finally{btn.disabled=false;if(window.turnstile&&siteKey)try{turnstile.reset()}catch(_){}}
+});
+$("dlBtn").addEventListener("click",()=>{
+  $("cv").toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);
+    a.download="rainforest-sample-"+(cardSample?cardSample.id:"draft")+".png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},"image/png");
+});
+$("langBtn").addEventListener("click",()=>{lang=lang==="zh"?"en":"zh";applyLang()});
+applyLang();loadSamples();loadConfig();
+</script>
+</body>
+</html>
