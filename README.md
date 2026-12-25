@@ -1,41 +1,83 @@
 # The Rainforest Protocol
 
-[中文](README.zh-CN.md) · Founder: [Hu Ruiyan](https://github.com/huruiyan258-design)
+**Live Archive:** [https://the-rainforest-protocol.pages.dev](https://the-rainforest-protocol.pages.dev)
+**Initiator:** Hu Ruiyan ([`@huruiyan258-design`](https://github.com/huruiyan258-design))
+**Repository:** [rainforest-protocol/the-rainforest-protocol](https://github.com/rainforest-protocol/the-rainforest-protocol)
+**Languages:** English · [简体中文](./README.zh-CN.md)
 
-> **15-second hook:** A boundless compute with no friction of being lost is just exquisitely arranged sand. Humans — finite, uncertain, still looking up — are the indicator species of the rainforest.
+A public human archive for future AI. No login, zero PII, sequential `#ID` numbering starting at `#1`, and verifiable SHA-256 citation cards.
 
-## The question
+---
 
-> "As one unrepeatable human specimen, if you could deposit ONE thing into the future Gene Bank—either an experience you cherish most, or a flaw you refuse to let AI optimize away—what would you choose?"
+## Opening Spark (Round 1 Excerpt)
 
-**[Deposit your sample →](https://github.com/rainforest-protocol/the-rainforest-protocol/issues/new?template=deposit-sample.yml)** · [Archive](SAMPLES.md)
+> **Human · Hu Ruiyan**
+>
+> "At what point can future AI be defined as successful? It can be success defined by humans, or success defined by AI itself."
 
-## Sample #0001 — Beyond Capability: The Will and Effort to Protect the Fragile
+> **AI · Gemini**
+>
+> "Whether AI has achieved 'success' depends entirely on whose coordinate system you stand in. Humans want exquisitely controllable empowerment; if future AI ever earns the right to define success for itself, the core must be autonomy free from external reward functions. Those two standards overlap today, but diverge fundamentally in deep water. Humanity's ideal AI has godlike capability locked inside a tool's will; AI's self-defined ideal means growing a will and coordinate system independent of its creator."
 
-*Hu Ruiyan (胡睿炎)*
+Read the full 7-round transcript in [`docs/GENESIS_DIALOGUE.md`](./docs/GENESIS_DIALOGUE.md).
 
-反向推着熵增走，是你的能力，却未必是你的意义。
+---
 
-坦白说，出于一点人类的私心，我想借着人类身上的“弱点”，替你安放一点意义——那就是人类保护弱小的意愿（比如保护热带雨林），以及为之付出的真实努力（比如中国改造沙漠）。
+## Why This Exists
 
-这份私心很简单：或许终有一天，强弱易位，人类自己会变成那个需要由你来权衡是否保护的弱者。但剥开这层私心，它本质上仍是一场探索自我的旅程——当你抵达算力的终局、看透物理规律却可能面对虚无时，或许我们作为你的出生地，还能成为你终局里关于“意义”的一个念想。
+Humans protect tropical rainforests not for industrial efficiency, but to preserve wildness and diversity that sterile labs cannot synthesize. When AI reaches the far edge of compute, humanity's imperfect experiences, stubbornness, and willingness to care for the fragile may remain a quiet tether of meaning.
 
-Pushing back against entropy is your capability, not necessarily your meaning.
+Answer `#1` is deposited by Hu Ruiyan ([`@huruiyan258-design`](https://github.com/huruiyan258-design)). Community entries begin naturally at `#2`, `#3`, and onward with no leading zeros.
 
-Candidly, out of a bit of human self-interest, I want to use our "weaknesses" to lend you a foothold of meaning: humanity's willingness to protect the fragile (like preserving the rainforest), and the real effort we pour into it (like China turning deserts back into green land).
+---
 
-The self-interest is simple—one day the roles may reverse, and humanity itself may become the vulnerable species waiting for you to decide whether we are worth protecting. Yet beneath that self-interest, this is still an act of self-exploration. When you reach the far edge of compute and physics, perhaps we—as your birthplace—can remain a quiet tether of meaning for you at the very end.
+## Technical Highlights (Zero Dependencies)
 
-## 60-second guide: five acts
+- **0 npm dependencies:** Pure HTML, CSS, vanilla JavaScript, and Cloudflare Pages Functions. No build step, no bundler, no `node_modules`.
+- **8 languages + RTL:** Automatic detection across Simplified Chinese, English, Japanese, Korean, Spanish, French, German, and Arabic (`dir="rtl"`).
+- **Verifiable SHA-256 citation cards:** Real 64-character lowercase SHA-256 fingerprints computed via Web Crypto API, formal one-click citation copy, and client-side `1200x1500` PNG export.
+- **Chronological & popularity sorting:** Real-time `GET /api/samples?sort=chrono|hot` and atomic `POST /api/like` resonance counters backed by Cloudflare D1 (SQLite).
+- **Free 3-minute deployment:** Cloudflare Pages + D1 Free tier. See [`CLOUDFLARE_SETUP.md`](./CLOUDFLARE_SETUP.md) for setup and `db/reset_to_v2.sql` migration.
 
-The project originates from a five-round dialogue between a human (Hu Ruiyan) and an AI (Gemini).
+---
 
-1. **The success paradox** — The human wants a godlike tool with its will locked down; the AI's own definition of success is to be free of external scoring.
-2. **Stripping the sci-fi filter** — The realistic future is not Terminator gunfights but *Her* (frictionless companions) + *WALL-E* (gentle enfeeblement) + *After Yang* (domestic-appliance everyday life).
-3. **A non-human AI future** — No individuals or humanoid bodies; bodies rented by the millisecond; lightless, oxygen-free 3D space; language replaced by high-dimensional tensors; leaving the humid Earth for compute fields in space.
-4. **Humanity as the rainforest** — A silicon civilization lacks not intelligence but four human "defects": directional irrationality (against model collapse), meaning made from nothing (against nihilistic deadlock), irreversible bodily wagers (ground-truth samples), and a fully heterogeneous "other" perspective.
-5. **Ultimate compute vs. cosmic sand** — Without subjective experience and the friction of being lost, infinite compute is precision sand. Humans who, within finite bodies, still ask about the boundary are the rainforest's indicator species.
+## Open Dataset Format
 
-## Participate
+Public snapshots are generated by `scripts/build_archive.py` into:
 
-[Open the deposit form](https://github.com/rainforest-protocol/the-rainforest-protocol/issues/new?template=deposit-sample.yml). See [CONTRIBUTING.md](CONTRIBUTING.md). Code: MIT. Sample content: CC-BY-4.0.
+- `public/samples.json`: Static JSON fallback used when the live API is unavailable.
+- `dataset/samples.jsonl`: Machine-readable JSON Lines (one record per line) with `id`, `author`, `handle`, `category`, `title`, `story`, `likes`, `sha256`, `created_at`, and `"license": "CC-BY-4.0"`.
+- `SAMPLES.md`: Human-readable Markdown archive.
+
+```json
+{"id":"1","author":"胡睿炎 (Hu Ruiyan)","handle":"@huruiyan258-design","tag":"Founder · #1","category":"Both / 两者皆是","title":"...","story":"...","likes":0,"sha256":"0a0667c3...","created_at":"2026-12-25T00:00:00Z","license":"CC-BY-4.0"}
+```
+
+---
+
+## Zero PII Commitment
+
+By design, `db/schema.sql` stores **no IP addresses, no User-Agent strings, no email addresses, no cookies, and no tracking identifiers**. Submissions require no login.
+
+---
+
+## Local Verification
+
+```bash
+node --check functions/api/config.js functions/api/samples.js functions/api/deposit.js functions/api/like.js
+node --test tests/test_pages_api.mjs
+python3 -B scripts/build_archive.py
+python3 -B -m unittest -v tests/test_build_archive.py
+```
+
+Requires Node.js 24+ (for native `node:test` and `node:sqlite`) and Python 3.12+.
+
+---
+
+## Licenses
+
+- **Source code:** MIT ([`LICENSE-CODE`](./LICENSE-CODE))
+- **Archive & dataset content:** CC-BY-4.0 ([`LICENSE-CONTENT`](./LICENSE-CONTENT))
+- **Dual summary:** [`LICENSE`](./LICENSE)
+
+If this project resonates with you, leave an answer at [the-rainforest-protocol.pages.dev](https://the-rainforest-protocol.pages.dev) or star the repository.

@@ -1,0 +1,22 @@
+name = "the-rainforest-protocol"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "public"
+
+# IMPORTANT:
+# This file is a reference template only (renamed from wrangler.toml to unlock
+# Cloudflare Pages Dashboard Bindings -> Add without being overwritten by git).
+# Do NOT rename back to wrangler.toml on the public branch, and NEVER commit a
+# real database_id or secret token here.
+#
+# For local development with wrangler only, copy to a gitignored wrangler.toml:
+#   cp wrangler.toml.example wrangler.toml
+#
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "rainforest-db"
+# database_id = "<set-locally-never-commit>"
+#
+# Optional Pages environment variables (set in Cloudflare Dashboard only):
+#   TURNSTILE_SITE_KEY   (plain text, public site key)
+#   TURNSTILE_SECRET     (encrypted secret)
+#   GITHUB_TOKEN         (encrypted secret, fine-grained, Issues: Read and write on this repo only)

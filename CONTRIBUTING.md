@@ -1,11 +1,32 @@
-# Contributing / 参与方式
+# Contributing
 
-**Deposit a sample / 存入样本:** open the form at
-https://github.com/rainforest-protocol/the-rainforest-protocol/issues/new?template=deposit-sample.yml
+Thank you for helping preserve human voices for future AI.
 
-A workflow assigns the next number (from `0002`, strictly increasing) and archives it. Editing your issue updates the same sample in place. Issues missing a required field are skipped.
-工作流会自动分配编号（从 `0002` 起严格递增）；编辑同一 Issue 会原地更新；缺必填字段的 Issue 会被安全跳过。
+## Submitting an Answer
 
-Samples are published under CC-BY-4.0; do not include personal secrets or others' private data.
+You can participate directly without login at:
+[https://the-rainforest-protocol.pages.dev](https://the-rainforest-protocol.pages.dev)
 
-**Code changes:** run `python3 -B -m unittest -v tests/test_build_archive.py` and `python3 -B scripts/build_archive.py` before a PR.
+Or open a GitHub Issue using the sample deposit template:
+[https://github.com/rainforest-protocol/the-rainforest-protocol/issues/new?template=deposit-sample.yml](https://github.com/rainforest-protocol/the-rainforest-protocol/issues/new?template=deposit-sample.yml)
+
+- Entry `#1` is reserved for the founder citation.
+- Community entries are assigned natural sequential integers starting at `#2` (no leading zeros).
+- Archive content is published under CC-BY-4.0. Do not include secrets, passwords, or private personal data.
+
+## Submitting Code Changes
+
+1. Keep **zero third-party npm dependencies**.
+2. Never commit real tokens, secrets, or a Cloudflare `database_id` (keep `wrangler.toml.example` as a template only).
+3. Run all verification checks before opening a PR:
+
+```bash
+node --check functions/api/config.js functions/api/samples.js functions/api/deposit.js functions/api/like.js
+node --test tests/test_pages_api.mjs
+python3 -B scripts/build_archive.py
+python3 -B -m unittest -v tests/test_build_archive.py
+```
+
+## License
+
+Code contributions are licensed under MIT (`LICENSE-CODE`). Archive entries and dataset content are licensed under CC-BY-4.0 (`LICENSE-CONTENT`).
