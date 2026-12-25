@@ -1,0 +1,14 @@
+name = "the-rainforest-protocol"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "public"
+
+# D1 binding is configured in the Cloudflare dashboard (Pages > Settings > Bindings):
+#   Variable name: DB   -> your free D1 database.
+# Do NOT commit a real database_id here. For local dev only, you may add:
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "rainforest"
+# database_id = "<set-locally-never-commit>"
+#
+# Secrets/vars (set in dashboard, never in this file):
+#   TURNSTILE_SITE_KEY, TURNSTILE_SECRET (optional), GITHUB_TOKEN (optional, fine-grained, Issues:write on this repo only)
