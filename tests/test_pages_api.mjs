@@ -254,4 +254,11 @@ test("static gates: zero em/en dashes, wrangler.toml unlocked, 8 langs and 7 rou
   for (let i = 1; i <= 7; i++) {
     assert.ok(indexHtml.includes(`ROUND 0${i}`), `missing ROUND 0${i}`);
   }
+  for (const forbidden of ["1200×1500", "1200x1500", "高清", "自然递增"]) {
+    assert.equal(indexHtml.includes(forbidden), false, `public/index.html still contains ${forbidden}`);
+  }
+  assert.ok(indexHtml.includes("downloadPngBtn: '保存引用卡'"), "zh-CN downloadPngBtn mismatch");
+  assert.ok(indexHtml.includes("downloadPngBtn: 'Save Citation Card'"), "en downloadPngBtn mismatch");
+  assert.ok(indexHtml.includes("const W = 1200;"), "canvas width 1200 must stay intact");
+  assert.ok(indexHtml.includes("const H = 1500;"), "canvas height 1500 must stay intact");
 });
