@@ -1,0 +1,40 @@
+name: Deposit a sample / 存入样本
+description: Deposit one thing into the Human Gene Bank / 向人类基因库存入一样东西
+title: "[Sample] "
+labels: ["sample-deposit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One experience you cherish, or one flaw you refuse to let AI optimize away. Content is published under CC-BY-4.0.
+        存入一种你最珍视的体验，或一个绝不愿被 AI 优化掉的缺点。内容以 CC-BY-4.0 公开。
+  - type: input
+    id: author
+    attributes:
+      label: Name
+      description: Display name or pseudonym / 署名或化名
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Experience / 体验
+        - Flaw / 缺点
+        - Both / 两者皆是
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Title
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: Story
+      description: Any language / 任意语言
+    validations:
+      required: true
